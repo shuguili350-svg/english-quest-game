@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+  --color-quest-bg: #fdf6e3;
+  --color-quest-primary: #ff7a59;
+  --color-quest-secondary: #4cb8a6;
+  --color-quest-accent: #ffc857;
+  --color-quest-text: #3a3147;
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-quest-bg);
+  color: var(--color-quest-text);
+}
