@@ -1,22 +1,18 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
-
-function HomePlaceholder() {
-  return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4">
-      <h1 className="text-3xl font-bold text-quest-text">英语学习通关游戏</h1>
-      <p className="text-quest-text/70">项目基础设施搭建完成，关卡地图将在 PR2 中实现</p>
-      <Link to="/" className="text-quest-primary underline">
-        返回首页
-      </Link>
-    </div>
-  )
-}
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import GradeSelectPage from './pages/GradeSelectPage'
+import TopicSelectPage from './pages/TopicSelectPage'
+import LevelSelectPage from './pages/LevelSelectPage'
+import PlayLevelPlaceholderPage from './pages/PlayLevelPlaceholderPage'
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<HomePlaceholder />} />
+        <Route path="/" element={<Navigate to="/grades" replace />} />
+        <Route path="/grades" element={<GradeSelectPage />} />
+        <Route path="/grades/:gradeId" element={<TopicSelectPage />} />
+        <Route path="/grades/:gradeId/:topicId" element={<LevelSelectPage />} />
+        <Route path="/play/:levelId" element={<PlayLevelPlaceholderPage />} />
       </Routes>
     </BrowserRouter>
   )
