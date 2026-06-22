@@ -4,6 +4,11 @@ import { grades } from '../data/levels'
 export default function GradeSelectPage() {
   return (
     <div className="min-h-screen px-6 py-10">
+      <div className="mb-4 text-center">
+        <Link to="/progress" className="text-sm text-quest-primary underline">
+          🏆 我的进度
+        </Link>
+      </div>
       <h1 className="mb-8 text-center text-3xl font-bold text-quest-text">选择年级</h1>
       <div className="mx-auto grid max-w-2xl grid-cols-2 gap-4 sm:grid-cols-3">
         {grades.map((grade) => (
