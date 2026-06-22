@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { Level, VocabWord } from '../types'
 import { pickDistractors } from '../data/wordBank'
+import { playCorrectSound, playIncorrectSound } from './feedback'
 import { averageScore, shuffle, wordScore } from './scoring'
 
 interface ListenChooseGameProps {
@@ -40,6 +41,7 @@ export default function ListenChooseGame({ level, onComplete }: ListenChooseGame
 
     const correct = choice.zh === word.zh
     if (correct) {
+      playCorrectSound()
       const score = wordScore(mistakes)
       const updatedScores = [...wordScores, score]
 
@@ -54,6 +56,7 @@ export default function ListenChooseGame({ level, onComplete }: ListenChooseGame
         }
       }, 600)
     } else {
+      playIncorrectSound()
       setMistakes((m) => m + 1)
       setTimeout(() => setSelected(null), 500)
     }

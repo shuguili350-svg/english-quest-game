@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { Level } from '../types'
+import { playCorrectSound, playIncorrectSound } from './feedback'
 import { averageScore, shuffle, wordScore } from './scoring'
 
 interface Bubble {
@@ -34,6 +35,7 @@ export default function BubblePopGame({ level, onComplete }: BubblePopGameProps)
     const expected = word.letters[spelled.length]
 
     if (bubble.letter === expected) {
+      playCorrectSound()
       const nextSpelled = [...spelled, bubble.letter]
       setSpelled(nextSpelled)
       setBubbleState((prev) =>
@@ -59,6 +61,7 @@ export default function BubblePopGame({ level, onComplete }: BubblePopGameProps)
         }
       }
     } else {
+      playIncorrectSound()
       setMistakes((m) => m + 1)
       setShake(true)
       setTimeout(() => setShake(false), 300)
@@ -86,7 +89,7 @@ export default function BubblePopGame({ level, onComplete }: BubblePopGameProps)
       </div>
 
       <div
-        className={`flex flex-wrap justify-center gap-3 transition-transform ${shake ? 'animate-pulse' : ''}`}
+        className={`flex flex-wrap justify-center gap-3 ${shake ? 'animate-shake' : ''}`}
       >
         {bubbleState.map((bubble) => (
           <button
