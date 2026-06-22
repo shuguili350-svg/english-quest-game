@@ -4,11 +4,14 @@ export interface VocabWord {
   letters: string[]
 }
 
+export type GameMode = 'spelling' | 'listening'
+
 export interface Level {
   id: string
   name: string
   passScore: number
   words: VocabWord[]
+  mode?: GameMode
 }
 
 export interface Topic {

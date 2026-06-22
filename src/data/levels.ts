@@ -25,6 +25,13 @@ export const grades: Grade[] = [
             passScore: 60,
             words: [word('cow', '牛'), word('pig', '猪'), word('duck', '鸭子')],
           },
+          {
+            id: 'g1-animals-listening',
+            name: '第3关：声音侦探社',
+            passScore: 60,
+            mode: 'listening',
+            words: [word('cat', '猫'), word('dog', '狗'), word('bird', '鸟'), word('cow', '牛')],
+          },
         ],
       },
       {
