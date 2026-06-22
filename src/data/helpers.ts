@@ -19,6 +19,19 @@ export function getLevel(levelId: string): Level | undefined {
   return undefined
 }
 
+export function getLevelLocation(
+  levelId: string,
+): { gradeId: string; topicId: string } | undefined {
+  for (const grade of grades) {
+    for (const topic of grade.topics) {
+      if (topic.levels.some((l) => l.id === levelId)) {
+        return { gradeId: grade.id, topicId: topic.id }
+      }
+    }
+  }
+  return undefined
+}
+
 /** Levels unlock sequentially: the first level of a topic is always unlocked;
  * subsequent levels unlock once the previous one has been passed. */
 export function isLevelUnlocked(
