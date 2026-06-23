@@ -3,6 +3,7 @@ import { Navigate, useParams } from 'react-router-dom'
 import { getLevel, getLevelLocation } from '../data/helpers'
 import BubblePopGame from '../game/BubblePopGame'
 import ListenChooseGame from '../game/ListenChooseGame'
+import SpeakRepeatGame from '../game/SpeakRepeatGame'
 import LevelResultScreen from '../game/LevelResultScreen'
 import { buildLevelResult } from '../game/scoring'
 import { useProgressStore } from '../store/progressStore'
@@ -32,9 +33,12 @@ export default function PlayLevelPage() {
     )
   }
 
-  return level.mode === 'listening' ? (
-    <ListenChooseGame level={level} onComplete={handleComplete} />
-  ) : (
-    <BubblePopGame level={level} onComplete={handleComplete} />
-  )
+  switch (level.mode) {
+    case 'listening':
+      return <ListenChooseGame level={level} onComplete={handleComplete} />
+    case 'pronunciation':
+      return <SpeakRepeatGame level={level} onComplete={handleComplete} />
+    default:
+      return <BubblePopGame level={level} onComplete={handleComplete} />
+  }
 }

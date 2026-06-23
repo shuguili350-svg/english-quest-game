@@ -37,6 +37,13 @@ export const grades: Grade[] = [
             mode: 'listening',
             words: [word('cat', '猫'), word('dog', '狗'), word('bird', '鸟'), word('cow', '牛')],
           },
+          {
+            id: 'g1-animals-speak',
+            name: '第4关：语音魔法阵',
+            passScore: 60,
+            mode: 'pronunciation',
+            words: [word('cat', '猫'), word('dog', '狗'), word('bird', '鸟')],
+          },
         ],
       },
       {

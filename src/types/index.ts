@@ -4,7 +4,7 @@ export interface VocabWord {
   letters: string[]
 }
 
-export type GameMode = 'spelling' | 'listening'
+export type GameMode = 'spelling' | 'listening' | 'pronunciation'
 
 export interface Level {
   id: string
