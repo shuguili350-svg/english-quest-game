@@ -7,6 +7,7 @@ const navLinks = [
   { to: '/progress', icon: '🏆', label: '我的进度' },
   { to: '/review', icon: '📒', label: '错题复习' },
   { to: '/stats', icon: '📊', label: '数据分析' },
+  { to: '/report', icon: '👨‍👩‍👧', label: '家长报告' },
 ]
 
 export default function HomePage() {
@@ -47,7 +48,7 @@ export default function HomePage() {
         🚀 开始学习
       </Link>
 
-      <div className="mt-8 grid w-full max-w-xs grid-cols-4 gap-3">
+      <div className="mt-8 grid w-full max-w-sm grid-cols-3 gap-3">
         {navLinks.map((link) => (
           <Link
             key={link.to}

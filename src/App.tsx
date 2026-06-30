@@ -7,6 +7,7 @@ import PlayLevelPage from './pages/PlayLevelPage'
 import ProgressPage from './pages/ProgressPage'
 import ReviewPage from './pages/ReviewPage'
 import StatsPage from './pages/StatsPage'
+import ReportPage from './pages/ReportPage'
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         <Route path="/progress" element={<ProgressPage />} />
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/stats" element={<StatsPage />} />
+        <Route path="/report" element={<ReportPage />} />
       </Routes>
     </BrowserRouter>
   )
