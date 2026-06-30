@@ -9,6 +9,17 @@ export function getTopic(gradeId: string, topicId: string): Topic | undefined {
   return getGrade(gradeId)?.topics.find((t) => t.id === topicId)
 }
 
+/** All level IDs in content-tree order (grade → topic → level). */
+export function allLevelIds(): string[] {
+  const ids: string[] = []
+  for (const grade of grades) {
+    for (const topic of grade.topics) {
+      for (const level of topic.levels) ids.push(level.id)
+    }
+  }
+  return ids
+}
+
 export function getLevel(levelId: string): Level | undefined {
   for (const grade of grades) {
     for (const topic of grade.topics) {

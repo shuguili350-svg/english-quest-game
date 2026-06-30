@@ -11,6 +11,9 @@ export default function GradeSelectPage() {
         <Link to="/review" className="text-sm text-quest-primary underline">
           📒 错题复习
         </Link>
+        <Link to="/stats" className="text-sm text-quest-primary underline">
+          📊 数据分析
+        </Link>
       </div>
       <h1 className="mb-8 text-center text-3xl font-bold text-quest-text">选择年级</h1>
       <div className="mx-auto grid max-w-2xl grid-cols-2 gap-4 sm:grid-cols-3">
