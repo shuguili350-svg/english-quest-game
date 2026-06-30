@@ -118,6 +118,8 @@ npm run test
 
 本地验证：`npm run build && npm run preview`，用同一局域网内的平板访问预览地址即可测试安装效果。
 
+线上地址（GitHub Pages 自动部署）：https://shuguili350-svg.github.io/english-quest-game/
+
 ## 📌 开发计划
 
 完整的分阶段 PR 计划见 [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md)。

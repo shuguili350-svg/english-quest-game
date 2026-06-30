@@ -58,6 +58,10 @@ MVP 选择 **Web 应用（React + TypeScript + Vite）** 作为优先落地形�
       自动生成猫头鹰主题应用图标（192/512/maskable/apple-touch），配置全屏启动与离线缓存，
       支持在华为平板浏览器中"添加到桌面"作为独立 App 使用，无需上架应用市场
 
+- [x] **PR25 - GitHub Pages 自动部署**：接入 GitHub Actions（`.github/workflows/deploy.yml`），
+      推送到 `master` 即自动构建并发布到 GitHub Pages；配置 Vite `base` 子路径与 React Router
+      `basename`，并生成 `404.html` 兜底解决 SPA 直接刷新路由问题
+
 每个 PR 对应一次提交，完成后打勾。
 
 ## 技术栈
