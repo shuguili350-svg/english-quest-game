@@ -4,6 +4,7 @@ import TopicSelectPage from './pages/TopicSelectPage'
 import LevelSelectPage from './pages/LevelSelectPage'
 import PlayLevelPage from './pages/PlayLevelPage'
 import ProgressPage from './pages/ProgressPage'
+import ReviewPage from './pages/ReviewPage'
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/grades/:gradeId/:topicId" element={<LevelSelectPage />} />
         <Route path="/play/:levelId" element={<PlayLevelPage />} />
         <Route path="/progress" element={<ProgressPage />} />
+        <Route path="/review" element={<ReviewPage />} />
       </Routes>
     </BrowserRouter>
   )

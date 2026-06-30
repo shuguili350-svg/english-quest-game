@@ -3,6 +3,7 @@ import type { Level } from '../types'
 import { playCorrectSound, playIncorrectSound } from './feedback'
 import { averageScore, wordScore } from './scoring'
 import { isSpeechRecognitionSupported, listenForWord } from './speechRecognition'
+import { useReviewStore } from '../store/reviewStore'
 
 interface SpeakRepeatGameProps {
   level: Level
@@ -26,6 +27,7 @@ export default function SpeakRepeatGame({ level, onComplete }: SpeakRepeatGamePr
   const [wordScores, setWordScores] = useState<number[]>([])
   const [status, setStatus] = useState<Status>('idle')
   const [heard, setHeard] = useState<string>('')
+  const recordMistake = useReviewStore((s) => s.recordMistake)
 
   const word = level.words[wordIndex]
 
@@ -57,6 +59,7 @@ export default function SpeakRepeatGame({ level, onComplete }: SpeakRepeatGamePr
         playIncorrectSound()
         setStatus('incorrect')
         setMistakes((m) => m + 1)
+        recordMistake({ id: word.word, front: word.word, back: word.zh })
         setTimeout(() => setStatus('idle'), 1200)
       }
     } catch {

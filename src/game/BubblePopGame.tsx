@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import type { Level } from '../types'
 import { playCorrectSound, playIncorrectSound } from './feedback'
 import { averageScore, shuffle, wordScore } from './scoring'
+import { useReviewStore } from '../store/reviewStore'
 
 interface Bubble {
   id: number
@@ -20,6 +21,7 @@ export default function BubblePopGame({ level, onComplete }: BubblePopGameProps)
   const [mistakes, setMistakes] = useState(0)
   const [wordScores, setWordScores] = useState<number[]>([])
   const [shake, setShake] = useState(false)
+  const recordMistake = useReviewStore((s) => s.recordMistake)
 
   const word = level.words[wordIndex]
 
@@ -62,6 +64,8 @@ export default function BubblePopGame({ level, onComplete }: BubblePopGameProps)
       }
     } else {
       playIncorrectSound()
+      // Record the word once per level attempt, on its first wrong tap.
+      if (mistakes === 0) recordMistake({ id: word.word, front: word.word, back: word.zh })
       setMistakes((m) => m + 1)
       setShake(true)
       setTimeout(() => setShake(false), 300)

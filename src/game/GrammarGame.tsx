@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import type { GrammarQuestion, Level } from '../types'
 import { playCorrectSound, playIncorrectSound } from './feedback'
 import { averageScore, shuffle, wordScore } from './scoring'
+import { useReviewStore } from '../store/reviewStore'
 
 interface GrammarGameProps {
   level: Level
@@ -14,6 +15,7 @@ export default function GrammarGame({ level, onComplete }: GrammarGameProps) {
   const [mistakes, setMistakes] = useState(0)
   const [scores, setScores] = useState<number[]>([])
   const [selected, setSelected] = useState<string | null>(null)
+  const recordMistake = useReviewStore((s) => s.recordMistake)
 
   const question = questions[index]
   const options = useMemo(
@@ -47,6 +49,11 @@ export default function GrammarGame({ level, onComplete }: GrammarGameProps) {
     } else {
       playIncorrectSound()
       setMistakes((m) => m + 1)
+      recordMistake({
+        id: `grammar:${question.prompt}`,
+        front: question.prompt.replace('___', '____'),
+        back: `${question.answer} — ${question.explanation}`,
+      })
       setTimeout(() => setSelected(null), 1100)
     }
   }
