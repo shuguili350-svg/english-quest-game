@@ -138,6 +138,25 @@ const baseGrades: Grade[] = [
           },
         ],
       },
+      {
+        id: 'g2-food',
+        name: '食物',
+        levels: [
+          {
+            id: 'g2-food-1',
+            name: '第1关：日常食物',
+            passScore: 60,
+            words: [word('bread', '面包'), word('milk', '牛奶'), word('egg', '鸡蛋')],
+          },
+          {
+            id: 'g2-food-2',
+            name: '第2关：声音侦探社',
+            passScore: 60,
+            mode: 'listening',
+            words: [word('bread', '面包'), word('milk', '牛奶'), word('egg', '鸡蛋'), word('rice', '米饭')],
+          },
+        ],
+      },
     ],
   },
   {
@@ -181,6 +200,25 @@ const baseGrades: Grade[] = [
           },
         ],
       },
+      {
+        id: 'g3-time',
+        name: '时间',
+        levels: [
+          {
+            id: 'g3-time-1',
+            name: '第1关：一天的时刻',
+            passScore: 60,
+            words: [word('morning', '早上'), word('afternoon', '下午'), word('evening', '晚上'), word('night', '夜晚')],
+          },
+          {
+            id: 'g3-time-2',
+            name: '第2关：声音侦探社',
+            passScore: 60,
+            mode: 'listening',
+            words: [word('morning', '早上'), word('afternoon', '下午'), word('evening', '晚上'), word('night', '夜晚')],
+          },
+        ],
+      },
     ],
   },
   {
@@ -218,6 +256,25 @@ const baseGrades: Grade[] = [
           },
         ],
       },
+      {
+        id: 'g4-place',
+        name: '地点',
+        levels: [
+          {
+            id: 'g4-place-1',
+            name: '第1关：常见地点',
+            passScore: 70,
+            words: [word('school', '学校'), word('park', '公园'), word('hospital', '医院')],
+          },
+          {
+            id: 'g4-place-2',
+            name: '第2关：声音侦探社',
+            passScore: 70,
+            mode: 'listening',
+            words: [word('school', '学校'), word('park', '公园'), word('hospital', '医院'), word('library', '图书馆')],
+          },
+        ],
+      },
     ],
   },
   {
@@ -252,6 +309,106 @@ const baseGrades: Grade[] = [
             passScore: 70,
             mode: 'listening',
             words: [word('happy', '开心'), word('sad', '难过'), word('angry', '生气'), word('tired', '疲倦')],
+          },
+        ],
+      },
+      {
+        id: 'g5-festivals',
+        name: '节日',
+        levels: [
+          {
+            id: 'g5-festivals-1',
+            name: '第1关：传统节日',
+            passScore: 70,
+            words: [word('festival', '节日'), word('birthday', '生日'), word('holiday', '假期')],
+          },
+          {
+            id: 'g5-festivals-2',
+            name: '第2关：声音侦探社',
+            passScore: 70,
+            mode: 'listening',
+            words: [word('festival', '节日'), word('birthday', '生日'), word('holiday', '假期'), word('present', '礼物')],
+          },
+        ],
+      },
+      {
+        id: 'g5-directions',
+        name: '方位',
+        levels: [
+          {
+            id: 'g5-directions-1',
+            name: '第1关：方向词',
+            passScore: 70,
+            words: [word('up', '上'), word('down', '下'), word('left', '左'), word('right', '右')],
+          },
+          {
+            id: 'g5-directions-2',
+            name: '第2关：声音侦探社',
+            passScore: 70,
+            mode: 'listening',
+            words: [word('up', '上'), word('down', '下'), word('left', '左'), word('right', '右')],
+          },
+        ],
+      },
+      {
+        id: 'g5-personality',
+        name: '性格',
+        levels: [
+          {
+            id: 'g5-personality-1',
+            name: '第1关：性格词',
+            passScore: 70,
+            words: [word('kind', '善良'), word('brave', '勇敢'), word('smart', '聪明'), word('shy', '害羞')],
+          },
+          {
+            id: 'g5-personality-2',
+            name: '第2关：声音侦探社',
+            passScore: 70,
+            mode: 'listening',
+            words: [word('kind', '善良'), word('brave', '勇敢'), word('smart', '聪明'), word('shy', '害羞')],
+          },
+        ],
+      },
+      {
+        id: 'g5-compound',
+        name: '复合词',
+        levels: [
+          {
+            id: 'g5-compound-1',
+            name: '第1关：生活复合词',
+            passScore: 70,
+            words: [word('classroom', '教室'), word('basketball', '篮球'), word('snowman', '雪人'), word('sunflower', '向日葵')],
+          },
+        ],
+      },
+      {
+        id: 'g5-abstract',
+        name: '抽象概念',
+        levels: [
+          {
+            id: 'g5-abstract-1',
+            name: '第1关：抽象词汇',
+            passScore: 70,
+            words: [word('idea', '想法'), word('dream', '梦想'), word('peace', '和平'), word('hope', '希望')],
+          },
+        ],
+      },
+      {
+        id: 'g5-daily',
+        name: '日常话题',
+        levels: [
+          {
+            id: 'g5-daily-1',
+            name: '第1关：日常生活',
+            passScore: 70,
+            words: [word('breakfast', '早餐'), word('homework', '作业'), word('weekend', '周末'), word('hobby', '爱好')],
+          },
+          {
+            id: 'g5-daily-2',
+            name: '第2关：声音侦探社',
+            passScore: 70,
+            mode: 'listening',
+            words: [word('breakfast', '早餐'), word('homework', '作业'), word('weekend', '周末'), word('hobby', '爱好')],
           },
         ],
       },
