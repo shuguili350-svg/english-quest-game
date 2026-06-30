@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { LEGACY_PROFILE_ID, useProfileStore } from './profileStore'
 
 export interface ReviewItem {
   /** Stable key, e.g. the word or `grammar:<prompt>`. */
@@ -12,33 +13,43 @@ export interface ReviewItem {
 }
 
 interface ReviewState {
-  items: Record<string, ReviewItem>
-  recordMistake: (item: Omit<ReviewItem, 'count' | 'lastMissed'>) => void
-  markMastered: (id: string) => void
-  clearAll: () => void
+  byProfile: Record<string, Record<string, ReviewItem>>
+  recordMistake: (profileId: string, item: Omit<ReviewItem, 'count' | 'lastMissed'>) => void
+  markMastered: (profileId: string, id: string) => void
+  clearAll: (profileId: string) => void
 }
 
 export const useReviewStore = create<ReviewState>()(
   persist(
     (set) => ({
-      items: {},
-      recordMistake: (item) =>
+      byProfile: {},
+      recordMistake: (profileId, item) =>
         set((state) => {
-          const existing = state.items[item.id]
+          const items = state.byProfile[profileId] ?? {}
+          const existing = items[item.id]
           const next: ReviewItem = existing
             ? { ...existing, count: existing.count + 1, lastMissed: Date.now() }
             : { ...item, count: 1, lastMissed: Date.now() }
-          return { items: { ...state.items, [item.id]: next } }
+          return { byProfile: { ...state.byProfile, [profileId]: { ...items, [item.id]: next } } }
         }),
-      markMastered: (id) =>
+      markMastered: (profileId, id) =>
         set((state) => {
-          const next = { ...state.items }
-          delete next[id]
-          return { items: next }
+          const items = { ...(state.byProfile[profileId] ?? {}) }
+          delete items[id]
+          return { byProfile: { ...state.byProfile, [profileId]: items } }
         }),
-      clearAll: () => set({ items: {} }),
+      clearAll: (profileId) =>
+        set((state) => ({ byProfile: { ...state.byProfile, [profileId]: {} } })),
     }),
-    { name: 'english-quest-review' },
+    {
+      name: 'english-quest-review',
+      version: 1,
+      migrate: (persisted) => {
+        const old = persisted as { items?: Record<string, ReviewItem> } | undefined
+        if (old?.items) return { byProfile: { [LEGACY_PROFILE_ID]: old.items } }
+        return persisted
+      },
+    },
   ),
 )
 
@@ -47,4 +58,35 @@ export function selectReviewList(items: Record<string, ReviewItem>): ReviewItem[
   return Object.values(items).sort(
     (a, b) => b.count - a.count || b.lastMissed - a.lastMissed,
   )
+}
+
+const EMPTY_ITEMS: Record<string, ReviewItem> = {}
+
+export function useActiveReviewItems(): Record<string, ReviewItem> {
+  const activeProfileId = useProfileStore((s) => s.activeProfileId)
+  return useReviewStore((s) => (activeProfileId ? (s.byProfile[activeProfileId] ?? EMPTY_ITEMS) : EMPTY_ITEMS))
+}
+
+export function useRecordMistake(): (item: Omit<ReviewItem, 'count' | 'lastMissed'>) => void {
+  const activeProfileId = useProfileStore((s) => s.activeProfileId)
+  const recordMistake = useReviewStore((s) => s.recordMistake)
+  return (item) => {
+    if (activeProfileId) recordMistake(activeProfileId, item)
+  }
+}
+
+export function useMarkMastered(): (id: string) => void {
+  const activeProfileId = useProfileStore((s) => s.activeProfileId)
+  const markMastered = useReviewStore((s) => s.markMastered)
+  return (id) => {
+    if (activeProfileId) markMastered(activeProfileId, id)
+  }
+}
+
+export function useClearReview(): () => void {
+  const activeProfileId = useProfileStore((s) => s.activeProfileId)
+  const clearAll = useReviewStore((s) => s.clearAll)
+  return () => {
+    if (activeProfileId) clearAll(activeProfileId)
+  }
 }

@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { selectReviewList, useReviewStore } from '../store/reviewStore'
+import { selectReviewList, useActiveReviewItems, useClearReview, useMarkMastered } from '../store/reviewStore'
 
 export default function ReviewPage() {
-  const items = useReviewStore((s) => s.items)
-  const markMastered = useReviewStore((s) => s.markMastered)
-  const clearAll = useReviewStore((s) => s.clearAll)
+  const items = useActiveReviewItems()
+  const markMastered = useMarkMastered()
+  const clearAll = useClearReview()
   const list = useMemo(() => selectReviewList(items), [items])
   const [flipped, setFlipped] = useState<Record<string, boolean>>({})
 

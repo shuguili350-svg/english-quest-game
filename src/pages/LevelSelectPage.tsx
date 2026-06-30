@@ -1,12 +1,12 @@
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { getTopic, isLevelUnlocked } from '../data/helpers'
-import { useProgressStore } from '../store/progressStore'
+import { useActiveResults, useIsLevelPassed } from '../store/progressStore'
 
 export default function LevelSelectPage() {
   const { gradeId, topicId } = useParams<{ gradeId: string; topicId: string }>()
   const topic = gradeId && topicId ? getTopic(gradeId, topicId) : undefined
-  const isLevelPassed = useProgressStore((s) => s.isLevelPassed)
-  const results = useProgressStore((s) => s.results)
+  const isLevelPassed = useIsLevelPassed()
+  const results = useActiveResults()
 
   if (!topic || !gradeId) return <Navigate to="/grades" replace />
 

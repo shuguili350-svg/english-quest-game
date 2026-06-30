@@ -7,15 +7,15 @@ import SpeakRepeatGame from '../game/SpeakRepeatGame'
 import GrammarGame from '../game/GrammarGame'
 import LevelResultScreen from '../game/LevelResultScreen'
 import { buildLevelResult } from '../game/scoring'
-import { useProgressStore } from '../store/progressStore'
-import { useStreakStore } from '../store/streakStore'
+import { useRecordResult } from '../store/progressStore'
+import { useRecordActivity } from '../store/streakStore'
 
 export default function PlayLevelPage() {
   const { levelId } = useParams<{ levelId: string }>()
   const level = levelId ? getLevel(levelId) : undefined
   const location = levelId ? getLevelLocation(levelId) : undefined
-  const recordResult = useProgressStore((s) => s.recordResult)
-  const recordActivity = useStreakStore((s) => s.recordActivity)
+  const recordResult = useRecordResult()
+  const recordActivity = useRecordActivity()
   const [finalScore, setFinalScore] = useState<number | null>(null)
 
   if (!level || !levelId || !location) return <Navigate to="/grades" replace />

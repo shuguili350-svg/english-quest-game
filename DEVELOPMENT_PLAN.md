@@ -61,6 +61,11 @@ MVP 选择 **Web 应用（React + TypeScript + Vite）** 作为优先落地形�
 - [x] **PR25 - GitHub Pages 自动部署**：接入 GitHub Actions（`.github/workflows/deploy.yml`），
       推送到 `master` 即自动构建并发布到 GitHub Pages；配置 Vite `base` 子路径与 React Router
       `basename`，并生成 `404.html` 兜底解决 SPA 直接刷新路由问题
+- [x] **PR26 - 多学习者档案系统**：新增 `profileStore`（含头像/年级/创建时间），支持同一设备下
+      创建/切换/改名/删除多个孩子的学习档案，`/profiles` 档案管理页；进度、错题复习、连续学习
+      三大 store 均改造为按档案 ID 隔离的 `byProfile` 结构，并通过 `version`+`migrate` 自动迁移
+      已部署站点上的旧版单档案数据；路由增加 `RequireProfile` 守卫，未选择档案时跳转到档案页；
+      云同步 payload 扩展为包含全部档案及其各自进度，一次推送/拉取即可同步一个家庭下所有孩子的数据
 
 每个 PR 对应一次提交，完成后打勾。
 

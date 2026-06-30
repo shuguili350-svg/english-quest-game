@@ -1,14 +1,20 @@
 import { supabase } from './supabaseClient'
 import type { LevelResult } from '../types'
+import type { Profile } from '../store/profileStore'
 import type { ReviewItem } from '../store/reviewStore'
 import type { StreakSnapshot } from '../store/streakStore'
 
 const TABLE = 'progress_sync'
 
-export interface SyncPayload {
+export interface ProfileSyncData {
   results: Record<string, LevelResult>
   reviewItems: Record<string, ReviewItem>
   streak: StreakSnapshot
+}
+
+export interface SyncPayload {
+  profiles: Profile[]
+  byProfile: Record<string, ProfileSyncData>
 }
 
 function requireClient() {
@@ -35,7 +41,7 @@ export async function getCurrentEmail(): Promise<string | null> {
   return data.session?.user.email ?? null
 }
 
-/** Uploads the local snapshot, overwriting whatever was previously stored for this user. */
+/** Uploads the local snapshot (all learner profiles), overwriting whatever was previously stored for this user. */
 export async function pushProgress(payload: SyncPayload): Promise<void> {
   const client = requireClient()
   const { data: sessionData } = await client.auth.getSession()
@@ -48,7 +54,7 @@ export async function pushProgress(payload: SyncPayload): Promise<void> {
   if (error) throw error
 }
 
-/** Downloads the cloud snapshot for the signed-in user, or null if none exists yet. */
+/** Downloads the cloud snapshot (all learner profiles) for the signed-in user, or null if none exists yet. */
 export async function pullProgress(): Promise<SyncPayload | null> {
   const client = requireClient()
   const { data: sessionData } = await client.auth.getSession()

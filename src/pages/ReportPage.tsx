@@ -4,15 +4,14 @@ import RadarChart from '../components/RadarChart'
 import { SKILLS } from '../data/analytics'
 import { buildParentReport } from '../data/parentReport'
 import { grades } from '../data/levels'
-import { useProgressStore } from '../store/progressStore'
-import { useReviewStore } from '../store/reviewStore'
-import { useStreakStore } from '../store/streakStore'
+import { useActiveResults } from '../store/progressStore'
+import { useActiveReviewItems } from '../store/reviewStore'
+import { useActiveStreak } from '../store/streakStore'
 
 export default function ReportPage() {
-  const results = useProgressStore((s) => s.results)
-  const reviewItems = useReviewStore((s) => s.items)
-  const currentStreak = useStreakStore((s) => s.currentStreak)
-  const longestStreak = useStreakStore((s) => s.longestStreak)
+  const results = useActiveResults()
+  const reviewItems = useActiveReviewItems()
+  const { currentStreak, longestStreak } = useActiveStreak()
 
   const report = useMemo(
     () => buildParentReport(grades, results, reviewItems),

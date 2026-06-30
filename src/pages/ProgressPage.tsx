@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import { badges, evaluateBadges } from '../data/badges'
-import { useProgressStore } from '../store/progressStore'
+import { useActiveResults } from '../store/progressStore'
 
 export default function ProgressPage() {
-  const results = useProgressStore((s) => s.results)
+  const results = useActiveResults()
   const passedResults = Object.values(results).filter((r) => r.passed)
   const totalStars = passedResults.reduce((sum, r) => sum + r.stars, 0)
   const averageScore =

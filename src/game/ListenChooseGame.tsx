@@ -3,7 +3,7 @@ import type { Level, VocabWord } from '../types'
 import { pickDistractors } from '../data/wordBank'
 import { playCorrectSound, playIncorrectSound } from './feedback'
 import { averageScore, shuffle, wordScore } from './scoring'
-import { useReviewStore } from '../store/reviewStore'
+import { useRecordMistake } from '../store/reviewStore'
 
 interface ListenChooseGameProps {
   level: Level
@@ -23,7 +23,7 @@ export default function ListenChooseGame({ level, onComplete }: ListenChooseGame
   const [mistakes, setMistakes] = useState(0)
   const [wordScores, setWordScores] = useState<number[]>([])
   const [selected, setSelected] = useState<string | null>(null)
-  const recordMistake = useReviewStore((s) => s.recordMistake)
+  const recordMistake = useRecordMistake()
 
   const word = level.words[wordIndex]
 

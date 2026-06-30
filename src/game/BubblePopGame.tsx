@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import type { Level } from '../types'
 import { playCorrectSound, playIncorrectSound } from './feedback'
 import { averageScore, shuffle, wordScore } from './scoring'
-import { useReviewStore } from '../store/reviewStore'
+import { useRecordMistake } from '../store/reviewStore'
 
 interface Bubble {
   id: number
@@ -21,7 +21,7 @@ export default function BubblePopGame({ level, onComplete }: BubblePopGameProps)
   const [mistakes, setMistakes] = useState(0)
   const [wordScores, setWordScores] = useState<number[]>([])
   const [shake, setShake] = useState(false)
-  const recordMistake = useReviewStore((s) => s.recordMistake)
+  const recordMistake = useRecordMistake()
 
   const word = level.words[wordIndex]
 

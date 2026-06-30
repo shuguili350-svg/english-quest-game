@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { isSupabaseConfigured } from '../cloud/supabaseClient'
-import { getCurrentEmail, pullProgress, pushProgress, sendSignInLink, signOut } from '../cloud/sync'
+import { getCurrentEmail, pullProgress, pushProgress, sendSignInLink, signOut, type SyncPayload } from '../cloud/sync'
 import { useProgressStore } from '../store/progressStore'
 import { useReviewStore } from '../store/reviewStore'
 import { useStreakStore } from '../store/streakStore'
+import { useProfileStore } from '../store/profileStore'
 
 export default function AccountPage() {
   const [email, setEmail] = useState('')
@@ -12,13 +13,10 @@ export default function AccountPage() {
   const [status, setStatus] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
-  const results = useProgressStore((s) => s.results)
-  const reviewItems = useReviewStore((s) => s.items)
-  const streak = useStreakStore((s) => ({
-    lastActiveDate: s.lastActiveDate,
-    currentStreak: s.currentStreak,
-    longestStreak: s.longestStreak,
-  }))
+  const profiles = useProfileStore((s) => s.profiles)
+  const progressByProfile = useProgressStore((s) => s.byProfile)
+  const reviewByProfile = useReviewStore((s) => s.byProfile)
+  const streakByProfile = useStreakStore((s) => s.byProfile)
 
   useEffect(() => {
     if (!isSupabaseConfigured) return
@@ -42,8 +40,21 @@ export default function AccountPage() {
     setBusy(true)
     setStatus(null)
     try {
-      await pushProgress({ results, reviewItems, streak })
-      setStatus('已同步到云端 ✅')
+      const payload: SyncPayload = {
+        profiles,
+        byProfile: Object.fromEntries(
+          profiles.map((p) => [
+            p.id,
+            {
+              results: progressByProfile[p.id] ?? {},
+              reviewItems: reviewByProfile[p.id] ?? {},
+              streak: streakByProfile[p.id] ?? { lastActiveDate: null, currentStreak: 0, longestStreak: 0 },
+            },
+          ]),
+        ),
+      }
+      await pushProgress(payload)
+      setStatus(`已将 ${profiles.length} 位学习者的数据同步到云端 ✅`)
     } catch (err) {
       setStatus(`同步失败：${(err as Error).message}`)
     } finally {
@@ -60,10 +71,26 @@ export default function AccountPage() {
         setStatus('云端还没有数据，先点击"同步到云端"试试')
         return
       }
-      useProgressStore.setState({ results: cloud.results })
-      useReviewStore.setState({ items: cloud.reviewItems })
-      useStreakStore.setState(cloud.streak)
-      setStatus('已从云端恢复进度 ✅')
+      useProfileStore.setState({
+        profiles: cloud.profiles,
+        activeProfileId: cloud.profiles[0]?.id ?? null,
+      })
+      useProgressStore.setState({
+        byProfile: Object.fromEntries(
+          Object.entries(cloud.byProfile).map(([id, data]) => [id, data.results]),
+        ),
+      })
+      useReviewStore.setState({
+        byProfile: Object.fromEntries(
+          Object.entries(cloud.byProfile).map(([id, data]) => [id, data.reviewItems]),
+        ),
+      })
+      useStreakStore.setState({
+        byProfile: Object.fromEntries(
+          Object.entries(cloud.byProfile).map(([id, data]) => [id, data.streak]),
+        ),
+      })
+      setStatus(`已从云端恢复 ${cloud.profiles.length} 位学习者的进度 ✅`)
     } catch (err) {
       setStatus(`恢复失败：${(err as Error).message}`)
     } finally {
@@ -83,6 +110,9 @@ export default function AccountPage() {
         ← 返回首页
       </Link>
       <h1 className="mt-3 text-2xl font-bold text-quest-text">☁️ 云同步</h1>
+      <p className="mt-1 text-xs text-quest-text/50">
+        同步会包含本设备上全部 {profiles.length} 位学习者的进度，可在其他设备登录同一账号后恢复。
+      </p>
 
       {!isSupabaseConfigured ? (
         <div className="mt-4 rounded-xl bg-white p-4 text-sm text-quest-text/70 shadow">
@@ -115,7 +145,7 @@ export default function AccountPage() {
         </div>
       ) : (
         <div className="mt-4 space-y-3">
-          <p className="text-sm text-quest-text/70">输入邮箱获取登录链接，登录后即可跨设备同步进度。</p>
+          <p className="text-sm text-quest-text/70">输入邮箱获取登录链接，登录后即可跨设备同步全部学习者的进度。</p>
           <input
             type="email"
             value={email}

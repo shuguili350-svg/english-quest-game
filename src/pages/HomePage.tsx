@@ -1,10 +1,11 @@
 import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { grades } from '../data/levels'
 import { recommendNext } from '../data/recommendation'
-import { useProgressStore } from '../store/progressStore'
-import { useReviewStore } from '../store/reviewStore'
-import { useStreakStore } from '../store/streakStore'
+import { useActiveResults } from '../store/progressStore'
+import { useActiveReviewItems } from '../store/reviewStore'
+import { useActiveStreak } from '../store/streakStore'
+import { useProfileStore } from '../store/profileStore'
 
 const navLinks = [
   { to: '/grades', icon: '🗺️', label: '开始闯关' },
@@ -16,18 +17,31 @@ const navLinks = [
 ]
 
 export default function HomePage() {
-  const currentStreak = useStreakStore((s) => s.currentStreak)
-  const longestStreak = useStreakStore((s) => s.longestStreak)
-  const results = useProgressStore((s) => s.results)
-  const reviewItems = useReviewStore((s) => s.items)
+  const { currentStreak, longestStreak } = useActiveStreak()
+  const results = useActiveResults()
+  const reviewItems = useActiveReviewItems()
+  const profiles = useProfileStore((s) => s.profiles)
+  const activeProfileId = useProfileStore((s) => s.activeProfileId)
+  const activeProfile = profiles.find((p) => p.id === activeProfileId)
   const passedCount = Object.values(results).filter((r) => r.passed).length
   const recommendation = useMemo(
     () => recommendNext(grades, results, reviewItems),
     [results, reviewItems],
   )
 
+  if (!activeProfileId) return <Navigate to="/profiles" replace />
+
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-6 py-10">
+      <Link
+        to="/profiles"
+        className="flex items-center gap-1 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-quest-text shadow"
+      >
+        <span className="text-lg">{activeProfile?.avatar}</span>
+        {activeProfile?.name}
+        <span className="text-quest-text/40">▾</span>
+      </Link>
+
       <div className="text-center">
         <p className="text-5xl">🦉</p>
         <h1 className="mt-3 text-3xl font-bold text-quest-text">英语闯关大冒险</h1>

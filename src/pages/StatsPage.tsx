@@ -4,10 +4,10 @@ import LineChart from '../components/LineChart'
 import RadarChart from '../components/RadarChart'
 import { SKILLS, buildTrajectory, skillRadarFromResults } from '../data/analytics'
 import { allLevelIds } from '../data/helpers'
-import { useProgressStore } from '../store/progressStore'
+import { useActiveResults } from '../store/progressStore'
 
 export default function StatsPage() {
-  const results = useProgressStore((s) => s.results)
+  const results = useActiveResults()
 
   const trajectory = useMemo(
     () => buildTrajectory(results, allLevelIds()),
