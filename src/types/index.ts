@@ -2,6 +2,7 @@ export interface VocabWord {
   word: string
   zh: string
   letters: string[]
+  emoji: string
 }
 
 export type GameMode = 'spelling' | 'listening' | 'pronunciation' | 'grammar'

@@ -103,6 +103,7 @@ export default function ListenChooseGame({ level, onComplete }: ListenChooseGame
                     : 'border-quest-accent/40 bg-white text-quest-text hover:-translate-y-1'
               }`}
             >
+              {showResult && <span className="mr-1">{option.emoji}</span>}
               {option.zh}
             </button>
           )

@@ -84,7 +84,8 @@ export default function SpeakRepeatGame({ level, onComplete }: SpeakRepeatGamePr
       </div>
 
       <div className="text-center">
-        <p className="text-4xl font-bold text-quest-text">{word.word}</p>
+        <p className="text-5xl">{word.emoji}</p>
+        <p className="mt-1 text-4xl font-bold text-quest-text">{word.word}</p>
         <p className="mt-1 text-quest-text/60">{word.zh}</p>
       </div>
 

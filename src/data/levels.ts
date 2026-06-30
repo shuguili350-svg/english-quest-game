@@ -1,8 +1,9 @@
 import type { Grade, VocabWord } from '../types'
 import { grammarTopicByGrade } from './grammar'
+import { getWordEmoji } from './emoji'
 
 function word(word: string, zh: string): VocabWord {
-  return { word, zh, letters: word.toUpperCase().split('') }
+  return { word, zh, letters: word.toUpperCase().split(''), emoji: getWordEmoji(word) }
 }
 
 /**

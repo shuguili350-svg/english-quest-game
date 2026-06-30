@@ -78,6 +78,7 @@ export default function BubblePopGame({ level, onComplete }: BubblePopGameProps)
         <p className="text-sm text-quest-text/60">
           单词 {wordIndex + 1} / {level.words.length}
         </p>
+        <p className="text-5xl">{word.emoji}</p>
         <h2 className="text-3xl font-bold text-quest-text">{word.zh}</h2>
       </div>
 
