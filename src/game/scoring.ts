@@ -5,6 +5,12 @@ export function wordScore(mistakes: number): number {
   return Math.max(0, 100 - mistakes * 20)
 }
 
+/** Pronunciation score from similarity (0-1) and retry count: closer speech and
+ * fewer retries score higher, floored at 0. */
+export function pronunciationScore(similarity: number, mistakes: number): number {
+  return Math.max(0, Math.round(similarity * 100) - mistakes * 10)
+}
+
 export function averageScore(wordScores: number[]): number {
   if (wordScores.length === 0) return 0
   const total = wordScores.reduce((sum, s) => sum + s, 0)

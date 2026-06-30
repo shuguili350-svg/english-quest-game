@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Level } from '../types'
 import { playCorrectSound, playIncorrectSound } from './feedback'
-import { averageScore, wordScore } from './scoring'
+import { averageScore, pronunciationScore, wordScore } from './scoring'
 import { isSpeechRecognitionSupported, listenForWord } from './speechRecognition'
 import { useReviewStore } from '../store/reviewStore'
 
@@ -27,6 +27,7 @@ export default function SpeakRepeatGame({ level, onComplete }: SpeakRepeatGamePr
   const [wordScores, setWordScores] = useState<number[]>([])
   const [status, setStatus] = useState<Status>('idle')
   const [heard, setHeard] = useState<string>('')
+  const [matchPercent, setMatchPercent] = useState<number | null>(null)
   const recordMistake = useReviewStore((s) => s.recordMistake)
 
   const word = level.words[wordIndex]
@@ -51,10 +52,11 @@ export default function SpeakRepeatGame({ level, onComplete }: SpeakRepeatGamePr
     try {
       const result = await listenForWord(word.word)
       setHeard(result.transcript)
+      setMatchPercent(Math.round(result.similarity * 100))
       if (result.matched) {
         playCorrectSound()
         setStatus('correct')
-        setTimeout(() => advance(wordScore(mistakes)), 900)
+        setTimeout(() => advance(pronunciationScore(result.similarity, mistakes)), 900)
       } else {
         playIncorrectSound()
         setStatus('incorrect')
@@ -111,9 +113,13 @@ export default function SpeakRepeatGame({ level, onComplete }: SpeakRepeatGamePr
           </button>
           <p className="h-6 text-sm">
             {status === 'listening' && <span className="text-quest-primary">正在聆听…请朗读单词</span>}
-            {status === 'correct' && <span className="text-green-600">发音正确！🎉</span>}
+            {status === 'correct' && (
+              <span className="text-green-600">发音正确！🎉 匹配度 {matchPercent}%</span>
+            )}
             {status === 'incorrect' && (
-              <span className="text-red-600">听到的是「{heard || '…'}」，再试一次</span>
+              <span className="text-red-600">
+                听到的是「{heard || '…'}」（匹配度 {matchPercent ?? 0}%），再试一次
+              </span>
             )}
           </p>
         </>

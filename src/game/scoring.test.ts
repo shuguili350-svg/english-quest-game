@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { averageScore, buildLevelResult, scoreToStars, shuffle, wordScore } from './scoring'
+import { averageScore, buildLevelResult, pronunciationScore, scoreToStars, shuffle, wordScore } from './scoring'
 
 describe('wordScore', () => {
   it('returns 100 for a perfect word', () => {
@@ -13,6 +13,22 @@ describe('wordScore', () => {
 
   it('floors at 0', () => {
     expect(wordScore(10)).toBe(0)
+  })
+})
+
+describe('pronunciationScore', () => {
+  it('scales with similarity for a perfect first attempt', () => {
+    expect(pronunciationScore(1, 0)).toBe(100)
+    expect(pronunciationScore(0.8, 0)).toBe(80)
+  })
+
+  it('deducts 10 points per retry', () => {
+    expect(pronunciationScore(1, 1)).toBe(90)
+    expect(pronunciationScore(1, 2)).toBe(80)
+  })
+
+  it('floors at 0', () => {
+    expect(pronunciationScore(0, 20)).toBe(0)
   })
 })
 
