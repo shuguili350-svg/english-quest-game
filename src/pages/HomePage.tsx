@@ -1,0 +1,64 @@
+import { Link } from 'react-router-dom'
+import { useProgressStore } from '../store/progressStore'
+import { useStreakStore } from '../store/streakStore'
+
+const navLinks = [
+  { to: '/grades', icon: '🗺️', label: '开始闯关' },
+  { to: '/progress', icon: '🏆', label: '我的进度' },
+  { to: '/review', icon: '📒', label: '错题复习' },
+  { to: '/stats', icon: '📊', label: '数据分析' },
+]
+
+export default function HomePage() {
+  const currentStreak = useStreakStore((s) => s.currentStreak)
+  const longestStreak = useStreakStore((s) => s.longestStreak)
+  const results = useProgressStore((s) => s.results)
+  const passedCount = Object.values(results).filter((r) => r.passed).length
+
+  return (
+    <div className="flex min-h-screen flex-col items-center justify-center px-6 py-10">
+      <div className="text-center">
+        <p className="text-5xl">🦉</p>
+        <h1 className="mt-3 text-3xl font-bold text-quest-text">英语闯关大冒险</h1>
+        <p className="mt-2 text-quest-text/60">1-5 年级 · 边玩边学，轻松掌握英语</p>
+      </div>
+
+      <div className="mt-6 flex items-center gap-4 rounded-2xl bg-white px-6 py-4 shadow">
+        <div className="text-center">
+          <p className="text-2xl font-bold text-orange-500">🔥 {currentStreak}</p>
+          <p className="text-xs text-quest-text/60">连续学习(天)</p>
+        </div>
+        <div className="h-8 w-px bg-quest-accent/30" />
+        <div className="text-center">
+          <p className="text-2xl font-bold text-quest-secondary">{passedCount}</p>
+          <p className="text-xs text-quest-text/60">已通关</p>
+        </div>
+        <div className="h-8 w-px bg-quest-accent/30" />
+        <div className="text-center">
+          <p className="text-2xl font-bold text-quest-primary">{longestStreak}</p>
+          <p className="text-xs text-quest-text/60">最长连续</p>
+        </div>
+      </div>
+
+      <Link
+        to="/grades"
+        className="mt-8 rounded-2xl bg-quest-primary px-10 py-4 text-lg font-bold text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl active:scale-95"
+      >
+        🚀 开始学习
+      </Link>
+
+      <div className="mt-8 grid w-full max-w-xs grid-cols-4 gap-3">
+        {navLinks.map((link) => (
+          <Link
+            key={link.to}
+            to={link.to}
+            className="flex flex-col items-center gap-1 rounded-xl bg-white p-3 text-center shadow transition hover:-translate-y-1"
+          >
+            <span className="text-xl">{link.icon}</span>
+            <span className="text-[11px] text-quest-text/70">{link.label}</span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  )
+}

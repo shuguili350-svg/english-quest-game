@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import HomePage from './pages/HomePage'
 import GradeSelectPage from './pages/GradeSelectPage'
 import TopicSelectPage from './pages/TopicSelectPage'
 import LevelSelectPage from './pages/LevelSelectPage'
@@ -11,7 +12,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to="/grades" replace />} />
+        <Route path="/" element={<HomePage />} />
         <Route path="/grades" element={<GradeSelectPage />} />
         <Route path="/grades/:gradeId" element={<TopicSelectPage />} />
         <Route path="/grades/:gradeId/:topicId" element={<LevelSelectPage />} />
