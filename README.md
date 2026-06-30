@@ -1,73 +1,96 @@
-# React + TypeScript + Vite
+# 英语闯关大冒险 (English Quest)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+面向 **1-5 年级** 小学生的英语学习通关游戏。基于《1-5年级英语学习通关游戏需求文档》实现，
+通过"年级—主题—关卡"三级结构和多种游戏化玩法，让孩子在闯关中掌握词汇与语法。
 
-Currently, two official plugins are available:
+## ✨ 功能特性
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| 模块 | 说明 |
+| --- | --- |
+| 🗺️ 关卡地图 | 年级 → 主题 → 关卡三级导航，关卡按"感知—模仿—理解—应用"递进，顺序解锁 |
+| 🫧 字母泡泡龙 | 单词拼写玩法：按顺序点击字母拼出单词 |
+| 🕵️ 声音侦探社 | 听力选择玩法：听发音选中文（Web Speech 合成） |
+| 🪄 语音魔法阵 | 发音跟读玩法：朗读单词，语音识别评分（含不支持时的降级路径） |
+| 🗺️ 语法闯关地图 | 语法选择玩法：3-5 年级 be 动词/时态/比较级/疑问句等填空题 |
+| ⭐ 计分与星级 | 按正确率与失误次数计算分数，结算 1-3 星 |
+| 🏆 游戏化系统 | 星星积分、成就徽章、进度追踪 |
+| 📒 错题复习 | 自动收集答错的词/题，闪卡式复习，"已掌握"后移除 |
+| 📊 数据分析 | 学习轨迹折线图 + 听说读写四维雷达图（纯 SVG，无第三方图表库） |
+| 🔥 每日连续学习 | 记录连续学习天数（streak）与最长纪录 |
+| 💾 本地持久化 | 进度 / 错题 / 连续学习均存于 localStorage |
 
-## React Compiler
+## 🛠 技术栈
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 18 + TypeScript** — UI 与类型安全
+- **Vite** — 开发与构建
+- **React Router** — 页面路由
+- **Zustand (+ persist)** — 状态管理与 localStorage 持久化
+- **Tailwind CSS** — 样式
+- **Vitest** — 单元测试
+- **Web Speech API** — 语音合成（发音）与语音识别（跟读评分）
 
-## Expanding the ESLint configuration
+## 🚀 快速开始
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install      # 安装依赖
+npm run dev      # 启动开发服务器 (http://localhost:5173)
+npm run build    # 生产构建
+npm run test     # 运行单元测试
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 📁 目录结构
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── App.tsx                 # 路由定义
+├── components/             # 通用可视化组件
+│   ├── LineChart.tsx       #   SVG 折线图（学习轨迹）
+│   └── RadarChart.tsx      #   SVG 雷达图（听说读写）
+├── data/                   # 内容与纯逻辑（可测试）
+│   ├── levels.ts           #   词汇关卡（年级→主题→关卡）
+│   ├── grammar.ts          #   语法关卡（3-5 年级）
+│   ├── wordBank.ts         #   听力干扰项词库
+│   ├── badges.ts           #   成就徽章规则
+│   ├── analytics.ts        #   轨迹/雷达统计
+│   └── helpers.ts          #   关卡查找与解锁逻辑
+├── game/                   # 玩法组件与评分
+│   ├── BubblePopGame.tsx   #   字母泡泡龙（拼写）
+│   ├── ListenChooseGame.tsx#   声音侦探社（听力）
+│   ├── SpeakRepeatGame.tsx #   语音魔法阵（发音）
+│   ├── GrammarGame.tsx     #   语法闯关地图
+│   ├── scoring.ts          #   计分/星级/洗牌
+│   ├── feedback.ts         #   音效反馈
+│   └── speechRecognition.ts#   语音识别封装
+├── pages/                  # 页面
+│   ├── HomePage.tsx        #   首页（连续学习/快捷入口）
+│   ├── GradeSelectPage.tsx #   年级选择
+│   ├── TopicSelectPage.tsx #   主题选择
+│   ├── LevelSelectPage.tsx #   关卡选择
+│   ├── PlayLevelPage.tsx   #   关卡游玩（按 mode 分发玩法）
+│   ├── ProgressPage.tsx    #   进度与徽章
+│   ├── ReviewPage.tsx      #   错题复习
+│   └── StatsPage.tsx       #   数据分析
+├── store/                  # Zustand 状态
+│   ├── progressStore.ts    #   关卡成绩（保留最佳）
+│   ├── reviewStore.ts      #   错题集
+│   └── streakStore.ts      #   连续学习
+└── types/index.ts          # 共享类型
+```
+
+## 🧩 内容数据模型
+
+关卡通过 `mode` 字段区分玩法（`spelling` | `listening` | `pronunciation` | `grammar`）。
+词汇玩法使用 `words: VocabWord[]`，语法玩法使用 `questions: GrammarQuestion[]`。
+新增内容只需在 `data/levels.ts` 或 `data/grammar.ts` 添加数据，无需改动玩法组件。
+
+## ✅ 测试
+
+核心纯逻辑均有单元测试（评分、徽章、解锁、错题、统计、连续学习、语音归一化）：
+
+```bash
+npm run test
+```
+
+## 📌 开发计划
+
+完整的分阶段 PR 计划见 [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md)。
