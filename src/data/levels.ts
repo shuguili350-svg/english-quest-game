@@ -10,8 +10,12 @@ function word(word: string, zh: string): VocabWord {
  * Content modelled on the requirements doc (第4-5节):
  * grade → theme → level, with vocabulary based on the 课标 distribution.
  * Level counts per topic follow the doc's averages (5 / 6 / 7 for grade
- * bands 1-2 / 3-4 / 5), totalling ~127 levels across 21 topics.
+ * bands 1-2 / 3-4 / 5), totalling ~162 levels across 28 topics (includes
+ * topics aligned with 广州小学英语教材常见主题: greetings, toys, clothes,
+ * transport, days of week, sports, shopping).
  * Each theme's last level is a listening review; earlier levels are spelling.
+ * Some topics also include a 'matching' (记忆翻牌) level where the word
+ * subset has visually distinct emoji.
  */
 const baseGrades: Grade[] = [
   {
@@ -127,6 +131,77 @@ const baseGrades: Grade[] = [
             passScore: 60,
             mode: 'listening',
             words: [word('one', '一'), word('two', '二'), word('three', '三'), word('four', '四'), word('five', '五')],
+          },
+        ],
+      },
+      {
+        id: 'g1-greetings',
+        name: '问候语',
+        levels: [
+          {
+            id: 'g1-greetings-1',
+            name: '第1关：见面问候',
+            passScore: 60,
+            words: [word('hello', '你好'), word('hi', '嗨'), word('bye', '再见')],
+          },
+          {
+            id: 'g1-greetings-2',
+            name: '第2关：礼貌用语',
+            passScore: 60,
+            words: [word('please', '请'), word('thanks', '谢谢'), word('sorry', '对不起')],
+          },
+          {
+            id: 'g1-greetings-3',
+            name: '第3关：记忆翻牌',
+            passScore: 60,
+            mode: 'matching',
+            words: [word('hello', '你好'), word('hi', '嗨'), word('bye', '再见'), word('please', '请')],
+          },
+          {
+            id: 'g1-greetings-listening',
+            name: '第4关：声音侦探社',
+            passScore: 60,
+            mode: 'listening',
+            words: [word('hello', '你好'), word('hi', '嗨'), word('bye', '再见'), word('please', '请'), word('thanks', '谢谢')],
+          },
+          {
+            id: 'g1-greetings-speak',
+            name: '第5关：语音魔法阵',
+            passScore: 60,
+            mode: 'pronunciation',
+            words: [word('hello', '你好'), word('please', '请'), word('thanks', '谢谢')],
+          },
+        ],
+      },
+      {
+        id: 'g1-toys',
+        name: '玩具',
+        levels: [
+          {
+            id: 'g1-toys-1',
+            name: '第1关：常见玩具',
+            passScore: 60,
+            words: [word('ball', '球'), word('doll', '玩偶'), word('kite', '风筝')],
+          },
+          {
+            id: 'g1-toys-2',
+            name: '第2关：更多玩具',
+            passScore: 60,
+            words: [word('robot', '机器人'), word('car', '小汽车'), word('balloon', '气球')],
+          },
+          {
+            id: 'g1-toys-3',
+            name: '第3关：记忆翻牌',
+            passScore: 60,
+            mode: 'matching',
+            words: [word('ball', '球'), word('doll', '玩偶'), word('kite', '风筝'), word('robot', '机器人')],
+          },
+          {
+            id: 'g1-toys-listening',
+            name: '第4关：声音侦探社',
+            passScore: 60,
+            mode: 'listening',
+            words: [word('ball', '球'), word('doll', '玩偶'), word('kite', '风筝'), word('robot', '机器人'), word('car', '小汽车')],
           },
         ],
       },
@@ -284,6 +359,44 @@ const baseGrades: Grade[] = [
           },
         ],
       },
+      {
+        id: 'g2-clothes',
+        name: '服装',
+        levels: [
+          {
+            id: 'g2-clothes-1',
+            name: '第1关：日常衣物',
+            passScore: 60,
+            words: [word('shirt', '衬衫'), word('pants', '裤子'), word('shoes', '鞋子')],
+          },
+          {
+            id: 'g2-clothes-2',
+            name: '第2关：更多衣物',
+            passScore: 60,
+            words: [word('hat', '帽子'), word('skirt', '裙子'), word('socks', '袜子')],
+          },
+          {
+            id: 'g2-clothes-3',
+            name: '第3关：四季穿搭',
+            passScore: 60,
+            words: [word('dress', '连衣裙'), word('coat', '外套')],
+          },
+          {
+            id: 'g2-clothes-4',
+            name: '第4关：记忆翻牌',
+            passScore: 60,
+            mode: 'matching',
+            words: [word('shirt', '衬衫'), word('pants', '裤子'), word('hat', '帽子'), word('socks', '袜子')],
+          },
+          {
+            id: 'g2-clothes-listening',
+            name: '第5关：声音侦探社',
+            passScore: 60,
+            mode: 'listening',
+            words: [word('shirt', '衬衫'), word('pants', '裤子'), word('shoes', '鞋子'), word('hat', '帽子'), word('skirt', '裙子')],
+          },
+        ],
+      },
     ],
   },
   {
@@ -419,6 +532,89 @@ const baseGrades: Grade[] = [
           },
         ],
       },
+      {
+        id: 'g3-transport',
+        name: '交通工具',
+        levels: [
+          {
+            id: 'g3-transport-1',
+            name: '第1关：上学交通',
+            passScore: 60,
+            words: [word('bus', '公交车'), word('bike', '自行车'), word('train', '火车')],
+          },
+          {
+            id: 'g3-transport-2',
+            name: '第2关：出行方式',
+            passScore: 60,
+            words: [word('plane', '飞机'), word('boat', '小船'), word('taxi', '出租车')],
+          },
+          {
+            id: 'g3-transport-3',
+            name: '第3关：更多交通',
+            passScore: 60,
+            words: [word('ship', '轮船'), word('truck', '卡车')],
+          },
+          {
+            id: 'g3-transport-4',
+            name: '第4关：记忆翻牌',
+            passScore: 60,
+            mode: 'matching',
+            words: [word('bus', '公交车'), word('bike', '自行车'), word('train', '火车'), word('plane', '飞机')],
+          },
+          {
+            id: 'g3-transport-speak',
+            name: '第5关：语音魔法阵',
+            passScore: 60,
+            mode: 'pronunciation',
+            words: [word('bus', '公交车'), word('bike', '自行车'), word('train', '火车')],
+          },
+          {
+            id: 'g3-transport-listening',
+            name: '第6关：声音侦探社',
+            passScore: 60,
+            mode: 'listening',
+            words: [word('bus', '公交车'), word('bike', '自行车'), word('train', '火车'), word('plane', '飞机'), word('boat', '小船')],
+          },
+        ],
+      },
+      {
+        id: 'g3-days',
+        name: '星期',
+        levels: [
+          {
+            id: 'g3-days-1',
+            name: '第1关：星期一到三',
+            passScore: 60,
+            words: [word('monday', '星期一'), word('tuesday', '星期二'), word('wednesday', '星期三')],
+          },
+          {
+            id: 'g3-days-2',
+            name: '第2关：星期四到五',
+            passScore: 60,
+            words: [word('thursday', '星期四'), word('friday', '星期五')],
+          },
+          {
+            id: 'g3-days-3',
+            name: '第3关：周末',
+            passScore: 60,
+            words: [word('saturday', '星期六'), word('sunday', '星期天')],
+          },
+          {
+            id: 'g3-days-speak',
+            name: '第4关：语音魔法阵',
+            passScore: 60,
+            mode: 'pronunciation',
+            words: [word('monday', '星期一'), word('tuesday', '星期二'), word('wednesday', '星期三')],
+          },
+          {
+            id: 'g3-days-listening',
+            name: '第5关：声音侦探社',
+            passScore: 60,
+            mode: 'listening',
+            words: [word('monday', '星期一'), word('tuesday', '星期二'), word('wednesday', '星期三'), word('thursday', '星期四'), word('friday', '星期五')],
+          },
+        ],
+      },
     ],
   },
   {
@@ -551,6 +747,83 @@ const baseGrades: Grade[] = [
             passScore: 70,
             mode: 'listening',
             words: [word('school', '学校'), word('park', '公园'), word('hospital', '医院'), word('library', '图书馆'), word('zoo', '动物园')],
+          },
+        ],
+      },
+      {
+        id: 'g4-sports',
+        name: '运动',
+        levels: [
+          {
+            id: 'g4-sports-1',
+            name: '第1关：球类运动',
+            passScore: 70,
+            words: [word('badminton', '羽毛球'), word('volleyball', '排球'), word('tennis', '网球')],
+          },
+          {
+            id: 'g4-sports-2',
+            name: '第2关：户外运动',
+            passScore: 70,
+            words: [word('golf', '高尔夫球'), word('skating', '滑冰'), word('surfing', '冲浪')],
+          },
+          {
+            id: 'g4-sports-3',
+            name: '第3关：记忆翻牌',
+            passScore: 70,
+            mode: 'matching',
+            words: [word('badminton', '羽毛球'), word('volleyball', '排球'), word('tennis', '网球'), word('golf', '高尔夫球')],
+          },
+          {
+            id: 'g4-sports-speak',
+            name: '第4关：语音魔法阵',
+            passScore: 70,
+            mode: 'pronunciation',
+            words: [word('badminton', '羽毛球'), word('volleyball', '排球'), word('tennis', '网球')],
+          },
+          {
+            id: 'g4-sports-listening',
+            name: '第5关：声音侦探社',
+            passScore: 70,
+            mode: 'listening',
+            words: [word('badminton', '羽毛球'), word('volleyball', '排球'), word('tennis', '网球'), word('golf', '高尔夫球'), word('skating', '滑冰')],
+          },
+        ],
+      },
+      {
+        id: 'g4-shopping',
+        name: '购物',
+        levels: [
+          {
+            id: 'g4-shopping-1',
+            name: '第1关：商店与价格',
+            passScore: 70,
+            words: [word('shop', '商店'), word('money', '钱'), word('price', '价格')],
+          },
+          {
+            id: 'g4-shopping-2',
+            name: '第2关：买卖动作',
+            passScore: 70,
+            words: [word('buy', '买'), word('sell', '卖'), word('pay', '付钱')],
+          },
+          {
+            id: 'g4-shopping-3',
+            name: '第3关：贵与便宜',
+            passScore: 70,
+            words: [word('cheap', '便宜'), word('expensive', '昂贵')],
+          },
+          {
+            id: 'g4-shopping-4',
+            name: '第4关：记忆翻牌',
+            passScore: 70,
+            mode: 'matching',
+            words: [word('shop', '商店'), word('money', '钱'), word('buy', '买'), word('price', '价格')],
+          },
+          {
+            id: 'g4-shopping-listening',
+            name: '第5关：声音侦探社',
+            passScore: 70,
+            mode: 'listening',
+            words: [word('shop', '商店'), word('money', '钱'), word('price', '价格'), word('buy', '买'), word('sell', '卖')],
           },
         ],
       },

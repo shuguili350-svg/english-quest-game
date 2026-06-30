@@ -13,6 +13,7 @@ export function modeToSkill(mode: GameMode | undefined): Skill {
     case 'pronunciation':
       return '说'
     case 'grammar':
+    case 'matching':
       return '读'
     default:
       return '写' // spelling

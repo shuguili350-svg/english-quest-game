@@ -5,7 +5,7 @@ export interface VocabWord {
   emoji: string
 }
 
-export type GameMode = 'spelling' | 'listening' | 'pronunciation' | 'grammar'
+export type GameMode = 'spelling' | 'listening' | 'pronunciation' | 'grammar' | 'matching'
 
 export interface GrammarQuestion {
   /** Sentence containing a `___` blank, e.g. "I ___ a student." */

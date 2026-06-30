@@ -5,6 +5,7 @@ import BubblePopGame from '../game/BubblePopGame'
 import ListenChooseGame from '../game/ListenChooseGame'
 import SpeakRepeatGame from '../game/SpeakRepeatGame'
 import GrammarGame from '../game/GrammarGame'
+import MemoryMatchGame from '../game/MemoryMatchGame'
 import LevelResultScreen from '../game/LevelResultScreen'
 import { buildLevelResult } from '../game/scoring'
 import { useRecordResult } from '../store/progressStore'
@@ -44,6 +45,8 @@ export default function PlayLevelPage() {
       return <SpeakRepeatGame level={level} onComplete={handleComplete} />
     case 'grammar':
       return <GrammarGame level={level} onComplete={handleComplete} />
+    case 'matching':
+      return <MemoryMatchGame level={level} onComplete={handleComplete} />
     default:
       return <BubblePopGame level={level} onComplete={handleComplete} />
   }
