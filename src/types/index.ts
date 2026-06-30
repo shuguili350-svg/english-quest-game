@@ -4,7 +4,16 @@ export interface VocabWord {
   letters: string[]
 }
 
-export type GameMode = 'spelling' | 'listening' | 'pronunciation'
+export type GameMode = 'spelling' | 'listening' | 'pronunciation' | 'grammar'
+
+export interface GrammarQuestion {
+  /** Sentence containing a `___` blank, e.g. "I ___ a student." */
+  prompt: string
+  zh: string
+  options: string[]
+  answer: string
+  explanation: string
+}
 
 export interface Level {
   id: string
@@ -12,6 +21,7 @@ export interface Level {
   passScore: number
   words: VocabWord[]
   mode?: GameMode
+  questions?: GrammarQuestion[]
 }
 
 export interface Topic {

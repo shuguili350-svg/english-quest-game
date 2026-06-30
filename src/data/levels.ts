@@ -1,4 +1,5 @@
 import type { Grade, VocabWord } from '../types'
+import { grammarTopicByGrade } from './grammar'
 
 function word(word: string, zh: string): VocabWord {
   return { word, zh, letters: word.toUpperCase().split('') }
@@ -9,7 +10,7 @@ function word(word: string, zh: string): VocabWord {
  * grade → theme → level, with vocabulary based on the 课标 distribution.
  * Each theme's first level is a spelling level; later levels mix in listening.
  */
-export const grades: Grade[] = [
+const baseGrades: Grade[] = [
   {
     id: 'g1',
     name: '一年级',
@@ -257,3 +258,9 @@ export const grades: Grade[] = [
     ],
   },
 ]
+
+// Append the grammar topic to each grade that has one (grades 3-5).
+export const grades: Grade[] = baseGrades.map((grade) => {
+  const grammarTopic = grammarTopicByGrade[grade.id]
+  return grammarTopic ? { ...grade, topics: [...grade.topics, grammarTopic] } : grade
+})

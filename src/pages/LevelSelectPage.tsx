@@ -35,7 +35,10 @@ export default function LevelSelectPage() {
               <div>
                 <p className="font-semibold text-quest-text">{level.name}</p>
                 <p className="text-xs text-quest-text/60">
-                  {level.words.length} 个单词 · 及格分 {level.passScore}
+                  {level.mode === 'grammar'
+                    ? `${level.questions?.length ?? 0} 道题`
+                    : `${level.words.length} 个单词`}{' '}
+                  · 及格分 {level.passScore}
                 </p>
               </div>
               <div className="text-right">
