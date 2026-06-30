@@ -1,5 +1,9 @@
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
+import { grades } from '../data/levels'
+import { recommendNext } from '../data/recommendation'
 import { useProgressStore } from '../store/progressStore'
+import { useReviewStore } from '../store/reviewStore'
 import { useStreakStore } from '../store/streakStore'
 
 const navLinks = [
@@ -14,7 +18,12 @@ export default function HomePage() {
   const currentStreak = useStreakStore((s) => s.currentStreak)
   const longestStreak = useStreakStore((s) => s.longestStreak)
   const results = useProgressStore((s) => s.results)
+  const reviewItems = useReviewStore((s) => s.items)
   const passedCount = Object.values(results).filter((r) => r.passed).length
+  const recommendation = useMemo(
+    () => recommendNext(grades, results, reviewItems),
+    [results, reviewItems],
+  )
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-6 py-10">
@@ -46,6 +55,15 @@ export default function HomePage() {
         className="mt-8 rounded-2xl bg-quest-primary px-10 py-4 text-lg font-bold text-white shadow-lg transition hover:-translate-y-1 hover:shadow-xl active:scale-95"
       >
         🚀 开始学习
+      </Link>
+
+      <Link
+        to={recommendation.link}
+        className="mt-4 w-full max-w-sm rounded-xl bg-white p-4 text-left shadow transition hover:-translate-y-0.5"
+      >
+        <p className="text-xs font-semibold text-quest-secondary">🧭 为你推荐</p>
+        <p className="mt-1 font-bold text-quest-text">{recommendation.title}</p>
+        <p className="mt-0.5 text-xs text-quest-text/60">{recommendation.message}</p>
       </Link>
 
       <div className="mt-8 grid w-full max-w-sm grid-cols-3 gap-3">
