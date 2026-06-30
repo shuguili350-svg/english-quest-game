@@ -12,6 +12,7 @@ const navLinks = [
   { to: '/review', icon: '📒', label: '错题复习' },
   { to: '/stats', icon: '📊', label: '数据分析' },
   { to: '/report', icon: '👨‍👩‍👧', label: '家长报告' },
+  { to: '/account', icon: '☁️', label: '云同步' },
 ]
 
 export default function HomePage() {

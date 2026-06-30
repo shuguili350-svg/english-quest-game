@@ -91,6 +91,22 @@ src/
 npm run test
 ```
 
+## ☁️ 云同步设置（可选）
+
+默认情况下游戏完全离线运行，所有数据存在浏览器 localStorage。如果想要跨设备同步进度，可以接入免费的 [Supabase](https://supabase.com)：
+
+1. 在 Supabase 创建一个新项目（免费额度足够个人使用）。
+2. 打开项目的 SQL 编辑器，运行 [`supabase/schema.sql`](supabase/schema.sql) 创建同步用的表和行级安全策略。
+3. 在 Supabase 项目设置中找到 `Project URL` 和 `anon public key`。
+4. 复制 `.env.example` 为 `.env`，填入这两个值：
+   ```
+   VITE_SUPABASE_URL=你的项目URL
+   VITE_SUPABASE_ANON_KEY=你的anon key
+   ```
+5. 重启 `npm run dev`，进入「云同步」页面，用邮箱获取登录链接即可登录并同步进度。
+
+不配置 `.env` 时，「云同步」页面会提示尚未启用，游戏其余功能不受影响。
+
 ## 📌 开发计划
 
 完整的分阶段 PR 计划见 [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md)。

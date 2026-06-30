@@ -8,6 +8,7 @@ import ProgressPage from './pages/ProgressPage'
 import ReviewPage from './pages/ReviewPage'
 import StatsPage from './pages/StatsPage'
 import ReportPage from './pages/ReportPage'
+import AccountPage from './pages/AccountPage'
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/stats" element={<StatsPage />} />
         <Route path="/report" element={<ReportPage />} />
+        <Route path="/account" element={<AccountPage />} />
       </Routes>
     </BrowserRouter>
   )
